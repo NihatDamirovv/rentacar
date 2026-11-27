@@ -253,6 +253,34 @@ html[lang="ur"] .latin-brand.font-mono {
   letter-spacing: 0.3em !important;
 }
 
+/* ============================================================
+   ARABIC (AR) — right-to-left typography
+   Joined Arabic letterforms cannot take letter-spacing; system
+   Naskh faces are used (no extra font download).
+   ============================================================ */
+html[lang="ar"] body,
+html[lang="ar"] .font-sans,
+html[lang="ar"] .font-head,
+html[lang="ar"] .font-display {
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", "Arial", sans-serif;
+}
+html[lang="ar"] .font-head,
+html[lang="ar"] .font-display {
+  font-weight: 800;
+  line-height: 1.25 !important;
+}
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .latin-brand {
+  font-family: var(--font-anton), "Arial Narrow", sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+html[lang="ar"] .latin-brand.font-mono {
+  font-family: var(--font-noto-mono), "Liberation Mono", monospace !important;
+  letter-spacing: 0.3em !important;
+}
+
 /* Scroll cue — a single hairline sweeping down, linear loop */
 
 @keyframes scroll-cue {

@@ -9,7 +9,7 @@ export async function proxy(req:NextRequest){
  const nonce=randomBytes(18).toString('base64');
  const csp=`default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${production?'':" 'unsafe-eval'"}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:${production?'':' ws: wss:'}; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';${https?' upgrade-insecure-requests;':''}`;
  const headers=new Headers(req.headers);headers.set('x-nonce',nonce);headers.set('Content-Security-Policy',csp);
- const lang=req.nextUrl.pathname.split('/')[1];headers.set('x-locale',['en','ru','ur'].includes(lang)?lang:'az');
+ const lang=req.nextUrl.pathname.split('/')[1];headers.set('x-locale',['en','ru','ur','ar','tr'].includes(lang)?lang:'az');
  let response:NextResponse;
  if(https&&((process.env.TRUST_PROXY==='1'?req.headers.get('x-forwarded-proto'):req.nextUrl.protocol.replace(':',''))!=='https'))response=NextResponse.redirect(new URL(req.nextUrl.pathname+req.nextUrl.search,origin),308);
  else{

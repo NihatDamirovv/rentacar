@@ -1,4 +1,4 @@
-export type Lang = "en" | "az" | "ru" | "ur";
+export type Lang = "en" | "az" | "ru" | "ur" | "ar" | "tr";
 
 export interface RentMsgParams {
   car: string;

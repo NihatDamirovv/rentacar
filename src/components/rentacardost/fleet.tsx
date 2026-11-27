@@ -37,6 +37,8 @@ function PhotoViewer({car, photo, onPhoto, onClose}: {car: FleetCar; photo: numb
     en: {title:"Photos",prev:"Previous photo",next:"Next photo",zoom:"Zoom in",reset:"Zoom out"},
     ru: {title:"Фото",prev:"Предыдущее фото",next:"Следующее фото",zoom:"Увеличить",reset:"Уменьшить"},
     ur: {title:"تصاویر",prev:"پچھلی تصویر",next:"اگلی تصویر",zoom:"بڑا کریں",reset:"چھوٹا کریں"},
+    ar: {title:"الصور",prev:"الصورة السابقة",next:"الصورة التالية",zoom:"تكبير",reset:"تصغير"},
+    tr: {title:"Fotoğraflar",prev:"Önceki fotoğraf",next:"Sonraki fotoğraf",zoom:"Yakınlaştır",reset:"Uzaklaştır"},
   }[lang];
   useEffect(() => {const el=dialog.current; el?.showModal(); return () => el?.close();}, []);
   const step=(offset:number) => {setZoom(false); onPhoto((photo+offset+car.images.length)%car.images.length);};
@@ -68,7 +70,7 @@ function PhotoViewer({car, photo, onPhoto, onClose}: {car: FleetCar; photo: numb
 /* ---------------- Fleet card ---------------- */
 function CarDetails({ car, onClose }: { car: FleetCar; onClose: () => void }) {
   const { t, lang } = useLang();
-  const photoLabel = {az:"Şəkli böyüt",en:"Enlarge photo",ru:"Увеличить фото",ur:"تصویر بڑی کریں"}[lang];
+  const photoLabel = {az:"Şəkli böyüt",en:"Enlarge photo",ru:"Увеличить фото",ur:"تصویر بڑی کریں",ar:"تكبير الصورة",tr:"Fotoğrafı büyüt"}[lang];
   const [viewer, setViewer] = useState(false);
   const openRent = useRentStore((s) => s.open);
 
@@ -218,7 +220,7 @@ export function Fleet({initialCars=FLEET,asPage=false}:{initialCars?:FleetCar[];
   /* On /cars the section heading is the page's single H1; on the home page it stays an H2. */
   const Heading = asPage ? "h1" : "h2";
   const { t, lang } = useLang();
-  const filterTitle = { az: "Filtrlər", en: "Filters", ru: "Фильтры", ur: "فلٹرز" }[lang];
+  const filterTitle = { az: "Filtrlər", en: "Filters", ru: "Фильтры", ur: "فلٹرز", ar: "الفلاتر", tr: "Filtreler" }[lang];
   const [filter, setFilter] = useState<"ALL" | FleetCategory>("ALL");
   const [sort, setSort] = useState<SortKey>("featured");
 
@@ -228,7 +230,7 @@ export function Fleet({initialCars=FLEET,asPage=false}:{initialCars?:FleetCar[];
   const [pagination,setPagination]=useState({total:initialCars.length,pages:Math.ceil(initialCars.length/24)});
   const [failed,setFailed]=useState(false);
   const [loading,setLoading]=useState(false);
-  const messages={az:{error:'Avtomobillər yüklənmədi. Yenidən yoxlayın.',loading:'Yüklənir…',prev:'Əvvəlki',next:'Növbəti'},en:{error:'Could not load cars. Please try again.',loading:'Loading…',prev:'Previous',next:'Next'},ru:{error:'Не удалось загрузить автомобили.',loading:'Загрузка…',prev:'Назад',next:'Далее'},ur:{error:'گاڑیاں لوڈ نہیں ہو سکیں۔',loading:'لوڈ ہو رہا ہے…',prev:'پچھلا',next:'اگلا'}}[lang];
+  const messages={az:{error:'Avtomobillər yüklənmədi. Yenidən yoxlayın.',loading:'Yüklənir…',prev:'Əvvəlki',next:'Növbəti'},en:{error:'Could not load cars. Please try again.',loading:'Loading…',prev:'Previous',next:'Next'},ru:{error:'Не удалось загрузить автомобили.',loading:'Загрузка…',prev:'Назад',next:'Далее'},ur:{error:'گاڑیاں لوڈ نہیں ہو سکیں۔',loading:'لوڈ ہو رہا ہے…',prev:'پچھلا',next:'اگلا'},ar:{error:'تعذّر تحميل السيارات. حاول مرة أخرى.',loading:'جارٍ التحميل…',prev:'السابق',next:'التالي'},tr:{error:'Araçlar yüklenemedi. Tekrar deneyin.',loading:'Yükleniyor…',prev:'Önceki',next:'Sonraki'}}[lang];
   useEffect(()=>{
     const controller=new AbortController();let sequence=0;
     const load=async()=>{

@@ -29,6 +29,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   manifest: "/manifest.webmanifest",
+  /* Search-engine ownership tags: set the codes from Google Search Console,
+     Bing Webmaster Tools and Yandex Webmaster in /etc/rentacardost/runtime.env */
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.YANDEX_VERIFICATION ? { yandex: process.env.YANDEX_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   /* iOS "Add to Home Screen": opens standalone (no Safari UI) and,
      with black-translucent, the app paints UNDER the status bar —
      true fullscreen on the obsidian background. */
@@ -73,7 +80,7 @@ export default async function RootLayout({
 }>) {
   const locale=((await headers()).get("x-locale")||"az") as Lang;
   return (
-    <html lang={locale} dir={locale === "ur" ? "rtl" : "ltr"} suppressHydrationWarning>
+    <html lang={locale} dir={locale === "ur" || locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <body
         className="antialiased"
       >

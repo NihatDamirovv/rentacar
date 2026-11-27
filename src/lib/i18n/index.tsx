@@ -15,6 +15,8 @@ import { en } from "./en";
 import { az } from "./az";
 import { ru } from "./ru";
 import { ur } from "./ur";
+import { ar } from "./ar";
+import { tr } from "./tr";
 
 export type { Lang, Dict } from "./types";
 
@@ -22,13 +24,15 @@ export const LANGS: Array<{ code: Lang; short: string; label: string }> = [
   { code: "en", short: "EN", label: "English" },
   { code: "az", short: "AZ", label: "Azərbaycan" },
   { code: "ru", short: "RU", label: "Русский" },
+  { code: "tr", short: "TR", label: "Türkçe" },
+  { code: "ar", short: "AR", label: "العربية" },
   { code: "ur", short: "UR", label: "اردو" },
 ];
 
-const DICTS: Record<Lang, Dict> = { en, az, ru, ur };
+const DICTS: Record<Lang, Dict> = { en, az, ru, ur, ar, tr };
 
 const STORAGE_KEY = "rentacardost-lang";
-const VALID: Lang[] = ["en", "az", "ru", "ur"];
+const VALID: Lang[] = ["en", "az", "ru", "ur", "ar", "tr"];
 
 interface LangContextValue {
   lang: Lang;
@@ -83,7 +87,7 @@ export function LanguageProvider({ children, initialLang = "az" }: { children: R
   useEffect(() => {
     if (!restored.current) return;
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+    document.documentElement.dir = lang === "ur" || lang === "ar" ? "rtl" : "ltr";
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -94,7 +98,7 @@ export function LanguageProvider({ children, initialLang = "az" }: { children: R
   const setLang = useCallback((next: Lang) => {
     if (VALID.includes(next)) {
       if (/^\/(login|register|profile|rentplatform)(\/|$)/.test(window.location.pathname)) { setLangState(next); window.dispatchEvent(new CustomEvent(LANG_CHANGE_EVENT,{detail:next})); return; }
-      const path = window.location.pathname.replace(/^\/(az|en|ru|ur)(?=\/|$)/, "") || "/";
+      const path = window.location.pathname.replace(/^\/(az|en|ru|ur|ar|tr)(?=\/|$)/, "") || "/";
       window.location.assign((next === "az" ? "" : "/"+next) + path + window.location.hash);
       return;
     }
@@ -120,4 +124,6 @@ export const DATE_LOCALE: Record<Lang, string> = {
   az: "az-Latn-AZ",
   ru: "ru-RU",
   ur: "ur-PK",
+  ar: "ar-AE",
+  tr: "tr-TR",
 };

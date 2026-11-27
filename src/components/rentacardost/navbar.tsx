@@ -301,7 +301,6 @@ export function Navbar() {
                 RentacarDost
               </span>
               <div className="flex items-stretch h-10">
-                <LangSwitcher onPick={() => setOpen(false)} />
                 <button
                   type="button"
                   aria-label={t.nav.close}
@@ -311,6 +310,10 @@ export function Navbar() {
                   <X className="h-5 w-5" strokeWidth={1.5} />
                 </button>
               </div>
+            </div>
+            {/* six languages need their own row: next to the logo they overflowed a 375px screen */}
+            <div className="flex h-11 shrink-0 justify-center overflow-x-auto border-b border-steel">
+              <LangSwitcher onPick={() => setOpen(false)} />
             </div>
             <nav className="flex flex-1 flex-col overflow-y-auto" aria-label="Mobile">
               {LINKS.map((link, i) => (

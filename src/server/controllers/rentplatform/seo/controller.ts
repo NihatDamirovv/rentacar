@@ -13,7 +13,7 @@ export async function handleGET(){
  const paths=["/","/cars","/contact",...cars.map(c=>`/cars/${c.slug}`),...categories.map(c=>`/categories/${c.toLowerCase()}`),...services.map(s=>`/services/${s}`)];
  const noindex=pages.filter(p=>p.noindex).map(p=>`${p.locale}:${p.path}`);
  const brokenImages=cars.flatMap(c=>(JSON.parse(c.images) as string[]).filter(p=>p.startsWith("/cars/")&&!existsSync(resolve(process.cwd(),"public",p.slice(1)))).map(image=>({car:c.name,image})));
- const brokenRedirects=redirects.filter(r=>!paths.includes(r.destination.replace(/^\/(en|ru|ur)(?=\/|$)/,"")||"/"));
+ const brokenRedirects=redirects.filter(r=>!paths.includes(r.destination.replace(/^\/(en|ru|ur|ar|tr)(?=\/|$)/,"")||"/"));
  return NextResponse.json({pages,redirects,config,paths,audit:{emptyOverrides:pages.filter(p=>!p.title||!p.description).map(p=>`${p.locale}:${p.path}`),fallbackTemplates:"Unedited pages use localized unique generated metadata.",noindex,brokenImages,brokenRedirects,missingImages:cars.filter(c=>!JSON.parse(c.images).length).map(c=>c.slug),altPolicy:"Car image alt text is generated from the car name and image position.",scope:"Internal generated routes, redirects and local car images; external links are not crawled."}});
 }
 export async function handlePOST(req:NextRequest){

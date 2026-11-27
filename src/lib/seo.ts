@@ -3,7 +3,8 @@ import { db } from "./db";
 import { ensureSeeded } from "./seed";
 import { PHONE_TEL } from "./whatsapp";
 
-export const locales = ["az", "ru", "en", "ur"] as const;
+export const locales = ["az", "ru", "en", "ur", "ar", "tr"] as const;
+export const rtlLocales: readonly string[] = ["ur", "ar"];
 export type Locale = typeof locales[number];
 export const categories = ["SUV", "SEDAN", "LUX", "OFFROAD", "COUPE", "ECONOM"];
 export const services = ["airport", "baku"];
@@ -19,6 +20,8 @@ export const copy = {
   az: { home: "Avtomobil icarəsi Bakı — RentacarDost | Rent a Car Baku", car: "{name} icarəyə verilir — Bakı | RentacarDost", description: "Bakıda avtomobil icarəsi: gündəlik, həftəlik və aylıq tarifləri müqayisə edin. RentacarDost ilə avtomobil seçin və rezervasiya sorğusu göndərin.", available: "Boşdur", cars: "Avtomobillər", fleetTitle: "Bakıda icarə avtomobilləri — avtopark", daily: "gün", airport: "Heydər Əliyev Aeroportunda avtomobil icarəsi", baku: "Bakıda avtomobil kirayəsi", contact: "Əlaqə", request: "Rezervasiya sorğusu", faq: "Tez-tez verilən suallar", q: "Rezervasiya necə təsdiqlənir?", a: "Sorğunuz operatora göndərilir. Tarixlər, təhvil yeri və yekun şərtlər operatorla razılaşdırıldıqdan sonra rezervasiya təsdiqlənir." },
   en: { home: "Car rental Baku — RentacarDost | Rent a Car Baku", car: "Rent {name} in Baku | RentacarDost", description: "Compare daily, weekly and monthly car rental rates in Baku. Choose your car with RentacarDost and send a reservation request.", available: "Available", cars: "Cars", fleetTitle: "Rental cars in Baku — our fleet", daily: "day", airport: "Car rental at Heydar Aliyev Airport", baku: "Car rental in Baku", contact: "Contact", request: "Request a reservation", faq: "Frequently asked questions", q: "How is a reservation confirmed?", a: "Your request is sent to an operator. The operator confirms your reservation after agreeing the dates, collection location and final terms with you." },
   ru: { home: "Аренда автомобилей в Баку — RentacarDost", car: "Аренда {name} в Баку | RentacarDost", description: "Сравните суточные, недельные и месячные тарифы на аренду авто в Баку. Выберите автомобиль в RentacarDost и отправьте заявку.", available: "Свободна", cars: "Автомобили", fleetTitle: "Автомобили напрокат в Баку — автопарк", daily: "день", airport: "Аренда авто в аэропорту Гейдар Алиев", baku: "Прокат автомобилей в Баку", contact: "Контакты", request: "Заявка на бронирование", faq: "Частые вопросы", q: "Как подтверждается бронирование?", a: "Заявка отправляется оператору. Бронирование подтверждается после согласования дат, места получения и окончательных условий." },
+  ar: { home: "تأجير سيارات في باكو — RentacarDost | Rent a Car Baku", car: "تأجير {name} في باكو | RentacarDost", description: "تأجير سيارات في باكو، أذربيجان: قارن الأسعار اليومية والأسبوعية والشهرية، واختر سيارتك مع RentacarDost وأرسل طلب الحجز عبر واتساب.", available: "متاحة", cars: "السيارات", fleetTitle: "سيارات للإيجار في باكو — أسطولنا", daily: "يوم", airport: "تأجير سيارات في مطار حيدر علييف", baku: "تأجير سيارات في باكو", contact: "اتصل بنا", request: "طلب حجز", faq: "الأسئلة الشائعة", q: "كيف يتم تأكيد الحجز؟", a: "يُرسل طلبك إلى موظف الحجز. يتم تأكيد الحجز بعد الاتفاق معك على التواريخ ومكان الاستلام والشروط النهائية." },
+  tr: { home: "Bakü'de araç kiralama — RentacarDost | Rent a Car Baku", car: "Bakü'de {name} kiralama | RentacarDost", description: "Bakü'de araç kiralama: günlük, haftalık ve aylık fiyatları karşılaştırın. RentacarDost ile aracınızı seçin ve rezervasyon talebi gönderin.", available: "Müsait", cars: "Araçlar", fleetTitle: "Bakü'de kiralık araçlar — filomuz", daily: "gün", airport: "Haydar Aliyev Havalimanı'nda araç kiralama", baku: "Bakü'de araç kiralama", contact: "İletişim", request: "Rezervasyon talebi", faq: "Sıkça sorulan sorular", q: "Rezervasyon nasıl onaylanır?", a: "Talebiniz operatöre iletilir. Tarihler, teslim yeri ve nihai şartlar sizinle netleştirildikten sonra rezervasyon onaylanır." },
   ur: { home: "باکو میں کار کرایہ — RentacarDost", car: "باکو میں {name} کرایہ پر | RentacarDost", description: "باکو میں روزانہ، ہفتہ وار اور ماہانہ کار کرایہ کی قیمتوں کا موازنہ کریں۔ RentacarDost کے ساتھ گاڑی منتخب کریں اور بکنگ کی درخواست بھیجیں۔", available: "دستیاب ہے", cars: "گاڑیاں", fleetTitle: "باکو میں کرایہ کی گاڑیاں", daily: "دن", airport: "حیدر علیوف ایئرپورٹ پر کار کرایہ", baku: "باکو میں کار کرایہ", contact: "رابطہ", request: "بکنگ کی درخواست", faq: "اکثر پوچھے گئے سوالات", q: "بکنگ کی تصدیق کیسے ہوتی ہے؟", a: "آپ کی درخواست آپریٹر کو بھیجی جاتی ہے۔ تاریخوں، گاڑی وصول کرنے کی جگہ اور حتمی شرائط پر اتفاق کے بعد بکنگ کی تصدیق ہوتی ہے۔" },
 };
 
@@ -32,9 +35,11 @@ const PERKS: Record<Locale, string> = {
   en: "Full insurance, 250 km/day, delivery to any address.",
   ru: "Полная страховка, 250 км в день, доставка по адресу.",
   ur: "مکمل انشورنس، روزانہ 250 کلومیٹر، کسی بھی پتے پر ڈیلیوری۔",
+  ar: "تأمين شامل، 250 كم يومياً، توصيل إلى أي عنوان.",
+  tr: "Tam sigorta, günde 250 km, her adrese teslim.",
 };
-const GEARBOX: Record<Locale, [string, string]> = { az: ["avtomat", "mexanika"], en: ["automatic", "manual"], ru: ["автомат", "механика"], ur: ["آٹومیٹک", "مینوئل"] };
-const SEATS: Record<Locale, string> = { az: "yer", en: "seats", ru: "мест", ur: "نشستیں" };
+const GEARBOX: Record<Locale, [string, string]> = { az: ["avtomat", "mexanika"], en: ["automatic", "manual"], ru: ["автомат", "механика"], ur: ["آٹومیٹک", "مینوئل"], ar: ["أوتوماتيك", "يدوي"], tr: ["otomatik", "manuel"] };
+const SEATS: Record<Locale, string> = { az: "yer", en: "seats", ru: "мест", ur: "نشستیں", ar: "مقاعد", tr: "koltuk" };
 
 /** Cut to `max` characters on a word boundary. */
 export function clip(text: string, max = 160) {
@@ -47,9 +52,11 @@ export function carDescription(car: { name: string; daily: number; seats: number
   const gear = GEARBOX[lang][car.transmission === "AUTOMATIC" ? 0 : 1];
   const lead = {
     az: `${car.name} icarəsi Bakıda — ${car.daily} AZN/gün. ${car.seats} ${SEATS.az}, ${gear}.`,
-    en: `Rent ${car.name} in Baku from ${car.daily} AZN/day. ${car.seats} ${SEATS.en}, ${gear}.`,
+    en: `Rent ${car.name} in Baku from ${car.daily} AZN (≈ $${Math.round(car.daily/1.7)})/day. ${car.seats} ${SEATS.en}, ${gear}.`,
     ru: `Аренда ${car.name} в Баку — ${car.daily} AZN/сутки. ${car.seats} ${SEATS.ru}, ${gear}.`,
     ur: `باکو میں ${car.name} کرایہ پر — ${car.daily} AZN/دن۔ ${car.seats} ${SEATS.ur}، ${gear}۔`,
+    ar: `تأجير ${car.name} في باكو — ${car.daily} مانات/يوم (≈ ${Math.round(car.daily/1.7)} دولار). ${car.seats} ${SEATS.ar}، ${gear}.`,
+    tr: `Bakü'de ${car.name} kiralama — günlük ${car.daily} AZN (≈ $${Math.round(car.daily/1.7)}). ${car.seats} ${SEATS.tr}, ${gear}.`,
   }[lang];
   return clip(`${lead} ${PERKS[lang]}`);
 }
@@ -80,6 +87,18 @@ export function listDescription(kind: "fleet" | "category" | "airport" | "baku",
       airport: `حیدر علیوف ایئرپورٹ پر کار کرایہ: ${count} گاڑیاں، ${minDaily} AZN/دن سے۔`,
       baku: `باکو میں کار کرایہ: ${count} گاڑیاں، ${minDaily} AZN/دن سے۔`,
     },
+    ar: {
+      fleet: `${count} سيارة للإيجار في باكو ابتداءً من ${minDaily} مانات يومياً: SUV وسيدان وفاخرة وكوبيه.`,
+      category: `تأجير سيارات ${label} في باكو: ${count} سيارة ابتداءً من ${minDaily} مانات يومياً.`,
+      airport: `تأجير سيارات في مطار حيدر علييف بباكو: ${count} سيارة ابتداءً من ${minDaily} مانات يومياً.`,
+      baku: `تأجير سيارات في باكو: ${count} سيارة ابتداءً من ${minDaily} مانات يومياً، أسعار يومية وشهرية.`,
+    },
+    tr: {
+      fleet: `Bakü'de ${count} kiralık araç, günlük ${minDaily} AZN'den: SUV, sedan, lüks ve coupe.`,
+      category: `Bakü'de ${label} araç kiralama: ${count} araç, günlük ${minDaily} AZN'den.`,
+      airport: `Haydar Aliyev Havalimanı'nda araç kiralama: ${count} araç, günlük ${minDaily} AZN'den.`,
+      baku: `Bakü'de araç kiralama: ${count} araç, günlük ${minDaily} AZN'den; günlük ve aylık fiyatlar.`,
+    },
   }[lang][kind];
   return clip(`${d} ${PERKS[lang]}`);
 }
@@ -94,7 +113,7 @@ export async function fleet() {
   return db.car.findMany({where:{active:true},orderBy:{sortOrder:"asc"}});
 }
 
-const OG_LOCALE: Record<Locale, string> = { az: "az_AZ", ru: "ru_RU", en: "en_GB", ur: "ur_PK" };
+const OG_LOCALE: Record<Locale, string> = { az: "az_AZ", ru: "ru_RU", en: "en_GB", ur: "ur_PK", ar: "ar_AR", tr: "tr_TR" };
 const DEFAULT_OG = { url: "/og-image.jpg", width: 1200, height: 630 };
 
 export async function pageMeta(path:string, lang:Locale, title:string, description:string, image?:string, opts:{type?:"website"|"article"}={}):Promise<Metadata> {
@@ -104,7 +123,7 @@ export async function pageMeta(path:string, lang:Locale, title:string, descripti
   const img = row?.ogImage ? { url: row.ogImage } : image ? { url: image } : DEFAULT_OG;
   const index = !row?.noindex;
   return { title: t, description: d,
-    alternates:{canonical,languages:Object.fromEntries([...locales.map(l=>[l,`${siteUrl()}${localizedPath(path,l)}`]),["x-default",`${siteUrl()}${path}`]])},
+    alternates:{canonical,languages:Object.fromEntries([...locales.map(l=>[l,`${siteUrl()}${localizedPath(path,l)}`]),["x-default",`${siteUrl()}${localizedPath(path,"en")}`]])},
     robots:{index,follow:true,googleBot:{index,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}},
     openGraph:{title:t,description:d,url:canonical,siteName:"RentacarDost",type:opts.type||"website",locale:OG_LOCALE[lang],alternateLocale:locales.filter(l=>l!==lang).map(l=>OG_LOCALE[l]),images:[{...img,alt:t}]},
     twitter:{card:"summary_large_image",title:t,description:d,images:[img.url]},
@@ -129,7 +148,7 @@ export async function businessSchema() {
       logo:`${siteUrl()}/icon-512.png`,image:`${siteUrl()}/og-image.jpg`,telephone:PHONE_TEL,priceRange:"₼₼",
       description:"RentacarDost: Bakıda avtomobil icarəsi — gündəlik, həftəlik və aylıq tariflər, tam sığorta, istənilən ünvana çatdırılma.",
       areaServed:{"@type":"City",name:"Bakı",containedInPlace:{"@type":"Country",name:"Azerbaijan"}},
-      contactPoint:{"@type":"ContactPoint",telephone:PHONE_TEL,contactType:"reservations",availableLanguage:["az","ru","en","ur"]},
+      contactPoint:{"@type":"ContactPoint",telephone:PHONE_TEL,contactType:"reservations",availableLanguage:[...locales]},
       ...(s.address?{address:{"@type":"PostalAddress",streetAddress:s.address,addressLocality:"Bakı",addressCountry:"AZ"}}:{}),
       ...hoursSpec(s.hours),
       ...(s.latitude!=null&&s.longitude!=null?{geo:{"@type":"GeoCoordinates",latitude:s.latitude,longitude:s.longitude}}:{}),

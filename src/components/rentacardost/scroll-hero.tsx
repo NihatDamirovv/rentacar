@@ -37,6 +37,7 @@ import { useLang } from "@/lib/i18n";
 import type { ScrollPhase } from "@/lib/i18n/types";
 import { FLEET, type FleetCar } from "@/lib/fleet-data";
 import { useRentStore } from "@/lib/rent-store";
+import { H1_SUFFIX } from "@/lib/seo-content";
 
 const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
 
@@ -459,7 +460,7 @@ export function ScrollHero() {
           progressRef={progressRef}
           introRef={introRef}
           onReady={onModelReady}
-          rtl={lang === "ur"}
+          rtl={lang === "ur" || lang === "ar"}
         />
       </div>
 
@@ -507,7 +508,8 @@ export function ScrollHero() {
                   {" "}<br />
                   {t.scroll.p0.titleL2}
                   {" "}<br />
-                  <span className="text-fog">{t.scroll.p0.titleL3}</span>
+                  {/* "RENTAL. in Baku" would read oddly: the hidden city name goes before the final full stop */}
+                  <span className="text-fog">{t.scroll.p0.titleL3.replace(/\.$/, "")}<span className="sr-only">{H1_SUFFIX[lang]}</span>{t.scroll.p0.titleL3.endsWith(".") ? "." : ""}</span>
                 </motion.h1>
 
                 <motion.p

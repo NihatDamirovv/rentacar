@@ -68,7 +68,7 @@ export function trackPageView(req: NextRequest): void {
     }
 
     const path = (req.nextUrl.pathname || "/").slice(0, 200);
-    const lang = ["en", "ru", "ur"].includes(path.split("/")[1]) ? path.split("/")[1] : "az";
+    const lang = ["en", "ru", "ur", "ar", "tr"].includes(path.split("/")[1]) ? path.split("/")[1] : "az";
 
     void db.pageView
       .create({ data: { day, path, visitor, referrer, device: deviceOf(ua), lang } })

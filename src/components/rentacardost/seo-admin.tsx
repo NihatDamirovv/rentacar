@@ -11,7 +11,7 @@ export function SeoAdmin(){
  if(!data)return <p>{message||"Yüklənir..."}</p>;
  return <section className="space-y-6"><h2>SEO idarəetməsi</h2><p role="status">{message}</p>
  <label>Səhifə<select className={input} value={path} onChange={e=>setPath(e.target.value)}>{data.paths.map((p:string)=><option key={p}>{p}</option>)}</select></label>
- <label>Dil<select className={input} value={locale} onChange={e=>setLocale(e.target.value)}>{["az","ru","en","ur"].map(l=><option key={l}>{l}</option>)}</select></label>
+ <label>Dil<select className={input} value={locale} onChange={e=>setLocale(e.target.value)}>{["az","ru","en","ur","ar","tr"].map(l=><option key={l}>{l}</option>)}</select></label>
  {[['title','Meta başlıq'],['description','Meta təsvir'],['ogImage','OG şəkli (yerli yol)'],['canonical','Canonical URL']].map(([key,label])=><label className="block" key={key}>{label}<input className={input} value={form[key]||""} maxLength={key==='title'?180:500} onChange={e=>setForm({...form,[key]:e.target.value})}/></label>)}
  <label><input type="checkbox" checked={!!form.noindex} onChange={e=>setForm({...form,noindex:e.target.checked})}/> Noindex</label>
  <button className={input} onClick={()=>save({action:'page',path,locale,title:form.title||'',description:form.description||'',ogImage:form.ogImage||'',canonical:form.canonical||'',noindex:!!form.noindex})}>SEO-nu yadda saxla</button>

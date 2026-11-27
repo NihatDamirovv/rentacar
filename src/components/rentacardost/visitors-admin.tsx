@@ -28,10 +28,10 @@ const RANGES: Array<{ days: number; label: string }> = [
 ];
 
 const DEVICE_LABEL: Record<string, string> = { mobile: "Telefon", desktop: "Kompüter", tablet: "Planşet" };
-const LANG_LABEL: Record<string, string> = { az: "Azərbaycan", en: "English", ru: "Русский", ur: "اردو" };
+const LANG_LABEL: Record<string, string> = { az: "Azərbaycan", en: "English", ru: "Русский", ur: "اردو", ar: "العربية", tr: "Türkçe" };
 
 const PAGE_LABEL = (p: string) => {
-  const clean = p.replace(/^\/(en|ru|ur)(?=\/|$)/, "") || "/";
+  const clean = p.replace(/^\/(en|ru|ur|ar|tr)(?=\/|$)/, "") || "/";
   if (clean === "/") return "Ana səhifə";
   if (clean.startsWith("/cars/")) return `Maşın: ${decodeURIComponent(clean.slice(6))}`;
   if (clean === "/cars") return "Avtopark";
