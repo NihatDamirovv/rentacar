@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { db } from "./db";
 import { ensureSeeded } from "./seed";
 import { PHONE_TEL } from "./whatsapp";
+import { ADDRESS, GEO, MAP_URL } from "./seo-content";
 
 export const locales = ["az", "ru", "en", "ur", "ar", "tr"] as const;
 export const rtlLocales: readonly string[] = ["ur", "ar"];
@@ -17,12 +18,12 @@ export function localizedPath(path: string, lang: Locale) {
   return lang === "az" ? path : `/${lang}${path === "/" ? "" : path}`;
 }
 export const copy = {
-  az: { home: "Avtomobil icarəsi Bakı — RentacarDost | Rent a Car Baku", car: "{name} icarəyə verilir — Bakı | RentacarDost", description: "Bakıda avtomobil icarəsi: gündəlik, həftəlik və aylıq tarifləri müqayisə edin. RentacarDost ilə avtomobil seçin və rezervasiya sorğusu göndərin.", available: "Boşdur", cars: "Avtomobillər", fleetTitle: "Bakıda icarə avtomobilləri — avtopark", daily: "gün", airport: "Heydər Əliyev Aeroportunda avtomobil icarəsi", baku: "Bakıda avtomobil kirayəsi", contact: "Əlaqə", request: "Rezervasiya sorğusu", faq: "Tez-tez verilən suallar", q: "Rezervasiya necə təsdiqlənir?", a: "Sorğunuz operatora göndərilir. Tarixlər, təhvil yeri və yekun şərtlər operatorla razılaşdırıldıqdan sonra rezervasiya təsdiqlənir." },
-  en: { home: "Car rental Baku — RentacarDost | Rent a Car Baku", car: "Rent {name} in Baku | RentacarDost", description: "Compare daily, weekly and monthly car rental rates in Baku. Choose your car with RentacarDost and send a reservation request.", available: "Available", cars: "Cars", fleetTitle: "Rental cars in Baku — our fleet", daily: "day", airport: "Car rental at Heydar Aliyev Airport", baku: "Car rental in Baku", contact: "Contact", request: "Request a reservation", faq: "Frequently asked questions", q: "How is a reservation confirmed?", a: "Your request is sent to an operator. The operator confirms your reservation after agreeing the dates, collection location and final terms with you." },
-  ru: { home: "Аренда автомобилей в Баку — RentacarDost", car: "Аренда {name} в Баку | RentacarDost", description: "Сравните суточные, недельные и месячные тарифы на аренду авто в Баку. Выберите автомобиль в RentacarDost и отправьте заявку.", available: "Свободна", cars: "Автомобили", fleetTitle: "Автомобили напрокат в Баку — автопарк", daily: "день", airport: "Аренда авто в аэропорту Гейдар Алиев", baku: "Прокат автомобилей в Баку", contact: "Контакты", request: "Заявка на бронирование", faq: "Частые вопросы", q: "Как подтверждается бронирование?", a: "Заявка отправляется оператору. Бронирование подтверждается после согласования дат, места получения и окончательных условий." },
-  ar: { home: "تأجير سيارات في باكو — RentacarDost | Rent a Car Baku", car: "تأجير {name} في باكو | RentacarDost", description: "تأجير سيارات في باكو، أذربيجان: قارن الأسعار اليومية والأسبوعية والشهرية، واختر سيارتك مع RentacarDost وأرسل طلب الحجز عبر واتساب.", available: "متاحة", cars: "السيارات", fleetTitle: "سيارات للإيجار في باكو — أسطولنا", daily: "يوم", airport: "تأجير سيارات في مطار حيدر علييف", baku: "تأجير سيارات في باكو", contact: "اتصل بنا", request: "طلب حجز", faq: "الأسئلة الشائعة", q: "كيف يتم تأكيد الحجز؟", a: "يُرسل طلبك إلى موظف الحجز. يتم تأكيد الحجز بعد الاتفاق معك على التواريخ ومكان الاستلام والشروط النهائية." },
-  tr: { home: "Bakü'de araç kiralama — RentacarDost | Rent a Car Baku", car: "Bakü'de {name} kiralama | RentacarDost", description: "Bakü'de araç kiralama: günlük, haftalık ve aylık fiyatları karşılaştırın. RentacarDost ile aracınızı seçin ve rezervasyon talebi gönderin.", available: "Müsait", cars: "Araçlar", fleetTitle: "Bakü'de kiralık araçlar — filomuz", daily: "gün", airport: "Haydar Aliyev Havalimanı'nda araç kiralama", baku: "Bakü'de araç kiralama", contact: "İletişim", request: "Rezervasyon talebi", faq: "Sıkça sorulan sorular", q: "Rezervasyon nasıl onaylanır?", a: "Talebiniz operatöre iletilir. Tarihler, teslim yeri ve nihai şartlar sizinle netleştirildikten sonra rezervasyon onaylanır." },
-  ur: { home: "باکو میں کار کرایہ — RentacarDost", car: "باکو میں {name} کرایہ پر | RentacarDost", description: "باکو میں روزانہ، ہفتہ وار اور ماہانہ کار کرایہ کی قیمتوں کا موازنہ کریں۔ RentacarDost کے ساتھ گاڑی منتخب کریں اور بکنگ کی درخواست بھیجیں۔", available: "دستیاب ہے", cars: "گاڑیاں", fleetTitle: "باکو میں کرایہ کی گاڑیاں", daily: "دن", airport: "حیدر علیوف ایئرپورٹ پر کار کرایہ", baku: "باکو میں کار کرایہ", contact: "رابطہ", request: "بکنگ کی درخواست", faq: "اکثر پوچھے گئے سوالات", q: "بکنگ کی تصدیق کیسے ہوتی ہے؟", a: "آپ کی درخواست آپریٹر کو بھیجی جاتی ہے۔ تاریخوں، گاڑی وصول کرنے کی جگہ اور حتمی شرائط پر اتفاق کے بعد بکنگ کی تصدیق ہوتی ہے۔" },
+  az: { home: "Avtomobil icarəsi Bakı — RentacarDost | Rent a Car Baku", car: "{name} icarəyə verilir — Bakı | RentacarDost", description: "Bakıda depozitsiz avtomobil icarəsi: gündəlik, həftəlik, aylıq tariflər, istənilən ölkənin vəsiqəsi, hava limanına çatdırılma. RentacarDost.", available: "Boşdur", cars: "Avtomobillər", fleetTitle: "Bakıda icarə avtomobilləri — avtopark", daily: "gün", airport: "Heydər Əliyev Aeroportunda avtomobil icarəsi", baku: "Bakıda avtomobil kirayəsi", contact: "Əlaqə", request: "Rezervasiya sorğusu", faq: "Tez-tez verilən suallar", q: "Rezervasiya necə təsdiqlənir?", a: "Sorğunuz operatora göndərilir. Tarixlər, təhvil yeri və yekun şərtlər operatorla razılaşdırıldıqdan sonra rezervasiya təsdiqlənir." },
+  en: { home: "Car rental Baku — RentacarDost | Rent a Car Baku", car: "Rent {name} in Baku | RentacarDost", description: "Car rental in Baku with no deposit: daily, weekly and monthly rates, any country's driving licence, airport delivery and full insurance.", available: "Available", cars: "Cars", fleetTitle: "Rental cars in Baku — our fleet", daily: "day", airport: "Car rental at Heydar Aliyev Airport", baku: "Car rental in Baku", contact: "Contact", request: "Request a reservation", faq: "Frequently asked questions", q: "How is a reservation confirmed?", a: "Your request is sent to an operator. The operator confirms your reservation after agreeing the dates, collection location and final terms with you." },
+  ru: { home: "Аренда автомобилей в Баку — RentacarDost", car: "Аренда {name} в Баку | RentacarDost", description: "Аренда авто в Баку без залога: посуточно, на неделю и месяц, права любой страны, доставка в аэропорт, полная страховка.", available: "Свободна", cars: "Автомобили", fleetTitle: "Автомобили напрокат в Баку — автопарк", daily: "день", airport: "Аренда авто в аэропорту Гейдар Алиев", baku: "Прокат автомобилей в Баку", contact: "Контакты", request: "Заявка на бронирование", faq: "Частые вопросы", q: "Как подтверждается бронирование?", a: "Заявка отправляется оператору. Бронирование подтверждается после согласования дат, места получения и окончательных условий." },
+  ar: { home: "تأجير سيارات في باكو — RentacarDost | Rent a Car Baku", car: "تأجير {name} في باكو | RentacarDost", description: "تأجير سيارات في باكو بدون عربون: أسعار يومية وأسبوعية وشهرية، رخصة قيادة من أي دولة، توصيل إلى المطار وتأمين شامل.", available: "متاحة", cars: "السيارات", fleetTitle: "سيارات للإيجار في باكو — أسطولنا", daily: "يوم", airport: "تأجير سيارات في مطار حيدر علييف", baku: "تأجير سيارات في باكو", contact: "اتصل بنا", request: "طلب حجز", faq: "الأسئلة الشائعة", q: "كيف يتم تأكيد الحجز؟", a: "يُرسل طلبك إلى موظف الحجز. يتم تأكيد الحجز بعد الاتفاق معك على التواريخ ومكان الاستلام والشروط النهائية." },
+  tr: { home: "Bakü'de araç kiralama — RentacarDost | Rent a Car Baku", car: "Bakü'de {name} kiralama | RentacarDost", description: "Bakü'de depozitosuz araç kiralama: günlük, haftalık ve aylık fiyatlar, her ülkenin ehliyeti, havalimanına teslim ve tam sigorta.", available: "Müsait", cars: "Araçlar", fleetTitle: "Bakü'de kiralık araçlar — filomuz", daily: "gün", airport: "Haydar Aliyev Havalimanı'nda araç kiralama", baku: "Bakü'de araç kiralama", contact: "İletişim", request: "Rezervasyon talebi", faq: "Sıkça sorulan sorular", q: "Rezervasyon nasıl onaylanır?", a: "Talebiniz operatöre iletilir. Tarihler, teslim yeri ve nihai şartlar sizinle netleştirildikten sonra rezervasyon onaylanır." },
+  ur: { home: "باکو میں کار کرایہ — RentacarDost", car: "باکو میں {name} کرایہ پر | RentacarDost", description: "باکو میں بغیر ڈپازٹ کار کرایہ: روزانہ، ہفتہ وار اور ماہانہ نرخ، کسی بھی ملک کا لائسنس، ایئرپورٹ ڈیلیوری اور مکمل انشورنس۔", available: "دستیاب ہے", cars: "گاڑیاں", fleetTitle: "باکو میں کرایہ کی گاڑیاں", daily: "دن", airport: "حیدر علیوف ایئرپورٹ پر کار کرایہ", baku: "باکو میں کار کرایہ", contact: "رابطہ", request: "بکنگ کی درخواست", faq: "اکثر پوچھے گئے سوالات", q: "بکنگ کی تصدیق کیسے ہوتی ہے؟", a: "آپ کی درخواست آپریٹر کو بھیجی جاتی ہے۔ تاریخوں، گاڑی وصول کرنے کی جگہ اور حتمی شرائط پر اتفاق کے بعد بکنگ کی تصدیق ہوتی ہے۔" },
 };
 
 /* ------------------------------------------------------------------ descriptions
@@ -31,12 +32,12 @@ export const copy = {
    The selling points below are the site's own (layout/manifest): full insurance,
    250 km/day, delivery to any address. */
 const PERKS: Record<Locale, string> = {
-  az: "Tam sığorta, gündə 250 km, istənilən ünvana çatdırılma.",
-  en: "Full insurance, 250 km/day, delivery to any address.",
-  ru: "Полная страховка, 250 км в день, доставка по адресу.",
-  ur: "مکمل انشورنس، روزانہ 250 کلومیٹر، کسی بھی پتے پر ڈیلیوری۔",
-  ar: "تأمين شامل، 250 كم يومياً، توصيل إلى أي عنوان.",
-  tr: "Tam sigorta, günde 250 km, her adrese teslim.",
+  az: "Depozitsiz, tam sığorta, gündə 250 km, istənilən ünvana çatdırılma.",
+  en: "No deposit, full insurance, 250 km/day, delivery to any address.",
+  ru: "Без залога, полная страховка, 250 км в день, доставка по адресу.",
+  ur: "بغیر ڈپازٹ، مکمل انشورنس، روزانہ 250 کلومیٹر، کسی بھی پتے پر ڈیلیوری۔",
+  ar: "بدون عربون، تأمين شامل، 250 كم يومياً، توصيل إلى أي عنوان.",
+  tr: "Depozitosuz, tam sigorta, günde 250 km, her adrese teslim.",
 };
 const GEARBOX: Record<Locale, [string, string]> = { az: ["avtomat", "mexanika"], en: ["automatic", "manual"], ru: ["автомат", "механика"], ur: ["آٹومیٹک", "مینوئل"], ar: ["أوتوماتيك", "يدوي"], tr: ["otomatik", "manuel"] };
 const SEATS: Record<Locale, string> = { az: "yer", en: "seats", ru: "мест", ur: "نشستیں", ar: "مقاعد", tr: "koltuk" };
@@ -106,7 +107,7 @@ export function listDescription(kind: "fleet" | "category" | "airport" | "baku",
 export type SeoConfig = { templates?: Partial<Record<Locale,{title?:string;description?:string}>>; address?:string; hours?:string; latitude?:number; longitude?:number; sameAs?:string[] };
 export async function seoSettings() {
   const row = await db.setting.findUnique({where:{key:"seo_config"}});
-  return row ? JSON.parse(row.value) as SeoConfig : {address:"Neftçilər Prospekti",hours:"Mo-Su 00:00-23:59",sameAs:[],templates:{}} as SeoConfig;
+  return row ? JSON.parse(row.value) as SeoConfig : {hours:"Mo-Su 00:00-23:59",sameAs:[],templates:{}} as SeoConfig; // no address: footer then shows the localized ADDRESS
 }
 export async function fleet() {
   await ensureSeeded();
@@ -146,12 +147,12 @@ export async function businessSchema() {
   return {"@context":"https://schema.org","@graph":[
     {"@type":["AutoRental","LocalBusiness"],"@id":businessId(),name:"RentacarDost",alternateName:"RentacarDost Rent a Car",url:siteUrl(),
       logo:`${siteUrl()}/icon-512.png`,image:`${siteUrl()}/og-image.jpg`,telephone:PHONE_TEL,priceRange:"₼₼",
-      description:"RentacarDost: Bakıda avtomobil icarəsi — gündəlik, həftəlik və aylıq tariflər, tam sığorta, istənilən ünvana çatdırılma.",
+      description:"RentacarDost: Bakıda depozitsiz avtomobil icarəsi — gündəlik, həftəlik və aylıq tariflər, tam sığorta, istənilən ölkənin sürücülük vəsiqəsi, istənilən ünvana çatdırılma.",
       areaServed:{"@type":"City",name:"Bakı",containedInPlace:{"@type":"Country",name:"Azerbaijan"}},
       contactPoint:{"@type":"ContactPoint",telephone:PHONE_TEL,contactType:"reservations",availableLanguage:[...locales]},
-      ...(s.address?{address:{"@type":"PostalAddress",streetAddress:s.address,addressLocality:"Bakı",addressCountry:"AZ"}}:{}),
+      address:{"@type":"PostalAddress",streetAddress:s.address||ADDRESS.az.split("\n")[0],addressLocality:"Bakı",addressCountry:"AZ"},hasMap:MAP_URL,
       ...hoursSpec(s.hours),
-      ...(s.latitude!=null&&s.longitude!=null?{geo:{"@type":"GeoCoordinates",latitude:s.latitude,longitude:s.longitude}}:{}),
+      geo:{"@type":"GeoCoordinates",latitude:s.latitude??GEO.latitude,longitude:s.longitude??GEO.longitude},
       ...(s.sameAs?.length?{sameAs:s.sameAs}:{}),
     },
     {"@type":"WebSite","@id":websiteId(),url:siteUrl(),name:"RentacarDost",inLanguage:[...locales],publisher:{"@id":businessId()}},

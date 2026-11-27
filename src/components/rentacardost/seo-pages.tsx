@@ -3,7 +3,7 @@ import Image from "next/image";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { copy, fleet, pageMeta, localizedPath, categories, services, jsonLd, businessSchema, seoSettings, pageSchema, carEntity, carDescription, listDescription, clip, locales, rtlLocales, type Locale } from "@/lib/seo";
-import { SERVICE_INTRO, CATEGORY_COPY, usd } from "@/lib/seo-content";
+import { SERVICE_INTRO, CATEGORY_COPY, usd, FAQ, FAQ_TITLE, FAQ_DESCRIPTION, ADDRESS, MAP_URL, MAP_LABEL, CONDITIONS } from "@/lib/seo-content";
 import { PHONE_DISPLAY, PHONE_TEL, waHref } from "@/lib/whatsapp";
 
 export async function StructuredData({value}:{value:unknown}) {
@@ -48,6 +48,7 @@ export async function routeData(path:string,lang:Locale) {
     const b=SERVICE_INTRO[s][lang];intro={h2:b.h2,p:b.p({count:cars.length,min:minDaily(cars)})};
     crumbs=[[title,path]];
   } else if(INFO_TITLES[path]){title=INFO_TITLES[path][lang];description=INFO_DESCRIPTIONS[path][lang];crumbs=[[title,path]];}
+  else if(path==="/faq"){title=FAQ_TITLE[lang];description=FAQ_DESCRIPTION[lang];crumbs=[[t.faq,path]];}
   else if(path==="/contact"){title=t.contact;description=INFO_DESCRIPTIONS[path][lang];crumbs=[[title,path]];}
   else if(path==="/cars"){title=t.fleetTitle;description=listDescription("fleet",lang,cars.length,minDaily(cars));crumbs=[[t.cars,path]];}
   else notFound();
@@ -64,9 +65,9 @@ export async function PageStructuredData({path,lang}:{path:string;lang:Locale}) 
 }
 export async function SeoContent({path,lang}:{path:string;lang:Locale}) {
   const {list,car,title,description,crumbs,intro,t}=await routeData(path,lang);
-  const href=(p:string)=>localizedPath(p,lang), settings=await seoSettings();
+  const href=(p:string)=>localizedPath(p,lang), settings=await seoSettings(), faqs=[...FAQ[lang],{q:t.q,a:t.a}];
   return <main className="seo-content" dir={rtlLocales.includes(lang)?"rtl":"ltr"}>
-    <nav><Link href={href("/")}>RentacarDost</Link><Link href={href("/cars")}>{t.cars}</Link><Link href={href("/contact")}>{t.contact}</Link></nav>
+    <nav><Link href={href("/")}>RentacarDost</Link><Link href={href("/cars")}>{t.cars}</Link><Link href={href("/faq")}>{t.faq}</Link><Link href={href("/contact")}>{t.contact}</Link></nav>
     <nav aria-label="Language">{locales.map(l=><Link href={localizedPath(path,l)} hrefLang={l} key={l}>{l.toUpperCase()}</Link>)}</nav>
     <nav aria-label="Breadcrumb"><ol><li><Link href={href("/")}>RentacarDost</Link></li>{crumbs.map(([n,p],i)=><li key={p}>{i===crumbs.length-1?<span aria-current="page">{n}</span>:<Link href={href(p)}>{n}</Link>}</li>)}</ol></nav>
     <h1>{title}</h1><p>{description}</p>{intro&&<>{intro.h2&&<h2>{intro.h2}</h2>}<p>{intro.p}</p></>}
@@ -77,9 +78,10 @@ export async function SeoContent({path,lang}:{path:string;lang:Locale}) {
       <p>{car.seats} · {car.transmission}</p>
       <a className="seo-button" href={waHref(`${t.request}: ${car.name}`)}>{t.request}</a>
       <h2>{t.cars}</h2><div className="seo-grid">{list.filter(c=>c.id!==car.id&&c.category===car.category).slice(0,4).map(c=><Link key={c.id} href={href(`/cars/${c.slug}`)}>{c.name}</Link>)}</div>
-    </>:path==="/contact"?<address>{settings.address&&<p>{settings.address}</p>}<p>Bakı, Azərbaycan</p><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>{settings.hours&&<p>{settings.hours}</p>}</address>:<div className="seo-grid">{list.map(c=><article key={c.id}><Link href={href(`/cars/${c.slug}`)}><Image src={JSON.parse(c.images)[0]||"/icon-512.png"} width={600} height={375} alt={`${c.name} — RentacarDost`} sizes="(max-width: 700px) 100vw, 33vw"/><h2>{c.name}</h2></Link><p>{t.available} · {c.daily} AZN (≈ ${usd(c.daily)}) / {t.daily}</p></article>)}</div>}
-    <h2>{t.faq}</h2><details><summary>{t.q}</summary><p>{t.a}</p></details>
-    <StructuredData value={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:[{"@type":"Question",name:t.q,acceptedAnswer:{"@type":"Answer",text:t.a}}]}}/>
+    </>:path==="/faq"?null:path==="/contact"?<address><p style={{whiteSpace:"pre-line"}}>{settings.address||ADDRESS[lang]}</p><a href={MAP_URL}>{MAP_LABEL[lang]}</a><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>{settings.hours&&<p>{settings.hours}</p>}</address>:<div className="seo-grid">{list.map(c=><article key={c.id}><Link href={href(`/cars/${c.slug}`)}><Image src={JSON.parse(c.images)[0]||"/icon-512.png"} width={600} height={375} alt={`${c.name} — RentacarDost`} sizes="(max-width: 700px) 100vw, 33vw"/><h2>{c.name}</h2></Link><p>{t.available} · {c.daily} AZN (≈ ${usd(c.daily)}) / {t.daily}</p></article>)}</div>}
+    <p>{CONDITIONS[lang]}</p>
+    <h2>{t.faq}</h2>{faqs.map(f=><details key={f.q} open={path==="/faq"}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <StructuredData value={{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))}}/>
     <nav>{services.map(s=><Link key={s} href={href(`/services/${s}`)}>{s==="airport"?t.airport:t.baku}</Link>)}{categories.map(c=><Link key={c} href={href(`/categories/${c.toLowerCase()}`)}>{c}</Link>)}</nav>
   </main>;
 }

@@ -224,7 +224,7 @@ export const tr: Dict = {
     fleetLinks: ["SUV", "SEDAN", "LÜKS", "TÜM ARAÇLAR"],
     companyTitle: "ŞİRKET",
     contactTitle: "İLETİŞİM",
-    address: "Neftçiler Caddesi\nBakü, Azerbaycan",
+    address: "LUKOIL akaryakıt istasyonu, Ehmedli (Sarayevo Cd. yakını)\nBakü, Azerbaycan",
     operationsTitle: "ÇALIŞMA SAATLERİ",
     ops: [
       { k: "TESLİM / İADE", v: "7 / 24" },

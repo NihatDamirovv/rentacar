@@ -224,7 +224,7 @@ export const en: Dict = {
     fleetLinks: ["SUV", "SEDAN", "LUXURY", "ALL VEHICLES"],
     companyTitle: "COMPANY",
     contactTitle: "CONTACT",
-    address: "Neftchilar Avenue\nBaku, Azerbaijan",
+    address: "LUKOIL petrol station, Ahmadli (near Sarayevo St.)\nBaku, Azerbaijan",
     operationsTitle: "OPERATIONS",
     ops: [
       { k: "PICKUP / RETURN", v: "24 / 7" },

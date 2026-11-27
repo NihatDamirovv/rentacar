@@ -12,17 +12,17 @@ type Vars = { count: number; min: number; brands?: string };
 type Block = { h2: string; p: (v: Vars) => string };
 
 export const HOME_INTRO: Record<Locale, Block> = {
-  az: { h2: "Bakıda avtomobil icarəsi — hava limanına çatdırılma, tam sığorta",
+  az: { h2: "Bakıda depozitsiz avtomobil icarəsi — hava limanına çatdırılma, tam sığorta",
     p: v => `RentacarDost Bakıda, Azərbaycanda avtomobil icarəsi şirkətidir. ${v.count} avtomobil arasından seçin — ekonom, sedan, SUV, 4x4 və lüks — gündə ${v.min} AZN-dən (≈ $${usd(v.min)}). Hər icarəyə tam sığorta və gündə 250 km daxildir, avtomobili Bakıda istənilən ünvana, o cümlədən Heydər Əliyev Beynəlxalq Aeroportuna (GYD) çatdırırıq. Tarixləri WhatsApp-a yazın — operator rezervasiyanı təsdiqləyəcək.` },
-  en: { h2: "Rent a car in Baku — airport delivery, full insurance",
+  en: { h2: "Rent a car in Baku with no deposit — airport delivery, full insurance",
     p: v => `RentacarDost is a car rental company in Baku, Azerbaijan. Choose from ${v.count} cars — economy, sedan, SUV, 4x4 and luxury — from ${v.min} AZN (≈ $${usd(v.min)}) per day. Every rental includes full insurance and 250 km per day, and we deliver the car to any address in Baku, including Heydar Aliyev International Airport (GYD). Send your dates on WhatsApp and an operator confirms your reservation.` },
-  ru: { h2: "Аренда авто в Баку — доставка в аэропорт, полная страховка",
+  ru: { h2: "Аренда авто в Баку без залога — доставка в аэропорт, полная страховка",
     p: v => `RentacarDost — прокат автомобилей в Баку, Азербайджан. ${v.count} автомобилей — эконом, седаны, SUV, внедорожники и люкс — от ${v.min} AZN (≈ $${usd(v.min)}) в сутки. В каждую аренду входят полная страховка и 250 км в день; доставляем автомобиль по любому адресу в Баку, включая международный аэропорт Гейдар Алиев (GYD). Напишите даты в WhatsApp — оператор подтвердит бронирование.` },
-  ur: { h2: "باکو میں کار کرایہ — ایئرپورٹ ڈیلیوری، مکمل انشورنس",
+  ur: { h2: "باکو میں بغیر ڈپازٹ کار کرایہ — ایئرپورٹ ڈیلیوری، مکمل انشورنس",
     p: v => `RentacarDost باکو، آذربائیجان میں کار کرایہ کی کمپنی ہے۔ ${v.count} گاڑیوں میں سے انتخاب کریں — اکانومی، سیڈان، SUV، 4x4 اور لگژری — ${v.min} AZN (≈ $${usd(v.min)}) یومیہ سے۔ ہر کرایہ میں مکمل انشورنس اور روزانہ 250 کلومیٹر شامل ہیں، اور ہم گاڑی باکو میں کسی بھی پتے پر، بشمول حیدر علیوف بین الاقوامی ایئرپورٹ (GYD)، پہنچاتے ہیں۔ واٹس ایپ پر تاریخیں بھیجیں، آپریٹر بکنگ کی تصدیق کرے گا۔` },
-  ar: { h2: "تأجير سيارات في باكو — توصيل إلى المطار وتأمين شامل",
+  ar: { h2: "تأجير سيارات في باكو بدون عربون — توصيل إلى المطار وتأمين شامل",
     p: v => `RentacarDost شركة تأجير سيارات في باكو، أذربيجان. اختر من بين ${v.count} سيارة — اقتصادية وسيدان وSUV ودفع رباعي وفاخرة — ابتداءً من ${v.min} مانات (≈ ${usd(v.min)} دولار) في اليوم. يشمل كل إيجار تأميناً شاملاً و250 كم يومياً، ونوصل السيارة إلى أي عنوان في باكو، بما في ذلك مطار حيدر علييف الدولي (GYD). أرسل التواريخ عبر واتساب وسيؤكد الموظف حجزك.` },
-  tr: { h2: "Bakü'de araç kiralama — havalimanına teslim, tam sigorta",
+  tr: { h2: "Bakü'de depozitosuz araç kiralama — havalimanına teslim, tam sigorta",
     p: v => `RentacarDost, Bakü, Azerbaycan'da bir araç kiralama şirketidir. Ekonomi, sedan, SUV, 4x4 ve lüks olmak üzere ${v.count} araç arasından seçin — günlük ${v.min} AZN'den (≈ $${usd(v.min)}) başlayan fiyatlarla. Her kiralamada tam sigorta ve günde 250 km dahildir; aracı Haydar Aliyev Uluslararası Havalimanı (GYD) dahil Bakü'deki her adrese teslim ediyoruz. Tarihlerinizi WhatsApp'tan gönderin, operatör rezervasyonunuzu onaylasın.` },
 };
 
@@ -99,3 +99,105 @@ export const CATEGORY_COPY: Record<string, Record<Locale, { title: string; p: (v
 
 /** "Baku" for the hero H1 (visually hidden: the 3D hero keeps its three-word design). */
 export const H1_SUFFIX: Record<Locale, string> = { az: " — Bakıda", en: " in Baku", ru: " в Баку", ur: " باکو میں", ar: " في باكو", tr: " — Bakü" };
+
+/* ------------------------------------------------------------------ location & rental conditions
+   Confirmed by the owner on 2026-11-28: office inside the LUKOIL petrol station in Ahmadli
+   (Google plus code 9XP3+WQ7), no deposit on any car, a driving licence from any country,
+   at least 6 months of driving experience. */
+export const MAP_URL = "https://maps.app.goo.gl/2G2CWe6YT4KSroKz9";
+export const GEO = { latitude: 40.3872886, longitude: 49.9544098 };
+
+/** Office address; line 1 = place, line 2 = city/country (footer, contact page, schema). */
+export const ADDRESS: Record<Locale, string> = {
+  az: "LUKOIL YDM, Əhmədli (Sarayevo küç. yaxınlığı)\nBakı, Azərbaycan",
+  en: "LUKOIL petrol station, Ahmadli (near Sarayevo St.)\nBaku, Azerbaijan",
+  ru: "АЗС LUKOIL, Ахмедлы (возле ул. Сараево)\nБаку, Азербайджан",
+  ur: "LUKOIL پیٹرول اسٹیشن، احمدلی (سرائیوو اسٹریٹ کے قریب)\nباکو، آذربائیجان",
+  ar: "محطة وقود LUKOIL، أحمدلي (بالقرب من شارع سراييفو)\nباكو، أذربيجان",
+  tr: "LUKOIL akaryakıt istasyonu, Ehmedli (Sarayevo Cd. yakını)\nBakü, Azerbaycan",
+};
+export const MAP_LABEL: Record<Locale, string> = { az: "Xəritədə aç", en: "Open in Google Maps", ru: "Открыть на карте", ur: "نقشے پر کھولیں", ar: "افتح في خرائط Google", tr: "Haritada aç" };
+
+/** Short conditions line shown under the home intro. */
+export const CONDITIONS: Record<Locale, string> = {
+  az: "Depozit tələb olunmur. İstənilən ölkənin sürücülük vəsiqəsi qəbul edilir — minimum 6 ay sürücülük stajı kifayətdir.",
+  en: "No deposit required. A driving licence from any country is accepted — at least 6 months of driving experience is all you need.",
+  ru: "Без залога. Принимаем водительское удостоверение любой страны — достаточно стажа от 6 месяцев.",
+  ur: "کوئی ڈپازٹ نہیں۔ کسی بھی ملک کا ڈرائیونگ لائسنس قبول ہے — کم از کم 6 ماہ کا ڈرائیونگ تجربہ کافی ہے۔",
+  ar: "بدون تأمين نقدي (عربون). نقبل رخصة القيادة من أي دولة — يكفي أن تكون لديك خبرة قيادة لا تقل عن 6 أشهر.",
+  tr: "Depozito yok. Her ülkenin sürücü belgesi kabul edilir — en az 6 aylık sürücülük deneyimi yeterlidir.",
+};
+
+export type Faq = { q: string; a: string };
+export const FAQ_TITLE: Record<Locale, string> = {
+  az: "Bakıda avtomobil icarəsi: tez-tez verilən suallar — depozit, vəsiqə, staj",
+  en: "Car rental in Baku FAQ — deposit, foreign licence, requirements",
+  ru: "Аренда авто в Баку: частые вопросы — залог, права, стаж",
+  ur: "باکو میں کار کرایہ: اکثر پوچھے گئے سوالات — ڈپازٹ، لائسنس، شرائط",
+  ar: "تأجير السيارات في باكو: الأسئلة الشائعة — العربون والرخصة والشروط",
+  tr: "Bakü'de araç kiralama SSS — depozito, ehliyet, şartlar",
+};
+export const FAQ_DESCRIPTION: Record<Locale, string> = {
+  az: "Depozitsiz avtomobil icarəsi Bakıda: istənilən ölkənin sürücülük vəsiqəsi, minimum 6 ay staj, hava limanına çatdırılma, tam sığorta və gündə 250 km.",
+  en: "Car rental in Baku with no deposit: any country's driving licence, 6 months' minimum experience, airport delivery, full insurance and 250 km per day.",
+  ru: "Аренда авто в Баку без залога: права любой страны, стаж от 6 месяцев, доставка в аэропорт, полная страховка и 250 км в день.",
+  ur: "باکو میں بغیر ڈپازٹ کار کرایہ: کسی بھی ملک کا لائسنس، کم از کم 6 ماہ تجربہ، ایئرپورٹ ڈیلیوری، مکمل انشورنس۔",
+  ar: "تأجير سيارات في باكو بدون عربون: رخصة من أي دولة، خبرة 6 أشهر على الأقل، توصيل إلى المطار، تأمين شامل و250 كم يومياً.",
+  tr: "Bakü'de depozitosuz araç kiralama: her ülkenin ehliyeti, en az 6 ay deneyim, havalimanına teslim, tam sigorta ve günde 250 km.",
+};
+export const FAQ: Record<Locale, Faq[]> = {
+  az: [
+    { q: "Depozit tələb olunurmu?", a: "Xeyr. Heç bir avtomobil üçün depozit tələb etmirik." },
+    { q: "Xarici sürücülük vəsiqəsi ilə avtomobil icarəyə götürmək olarmı?", a: "Bəli. İstənilən ölkənin sürücülük vəsiqəsini qəbul edirik — vacib olan etibarlı vəsiqənizin olmasıdır." },
+    { q: "Minimum sürücülük stajı nə qədərdir?", a: "Minimum 6 ay sürücülük stajı tələb olunur." },
+    { q: "Hansı sənədlər lazımdır?", a: "Sürücülük vəsiqəsi və pasport və ya şəxsiyyət vəsiqəsi. Şəkillərini WhatsApp-a göndərirsiniz, bir neçə dəqiqəyə təsdiqlənir." },
+    { q: "Avtomobili hava limanına çatdırırsınızmı?", a: "Bəli. Avtomobili Heydər Əliyev Beynəlxalq Aeroportuna (GYD) və Bakıda istənilən ünvana çatdırırıq; çatdırılma 20 ₼-dır." },
+    { q: "Qiymətə nə daxildir?", a: "Tam sığorta və gündə 250 km. Gizli ödəniş yoxdur." },
+    { q: "Ofisiniz harada yerləşir?", a: "Bakıda, Əhmədlidə, Sarayevo küçəsi yaxınlığındakı LUKOIL yanacaqdoldurma məntəqəsinin içərisində." },
+  ],
+  en: [
+    { q: "Do you require a deposit?", a: "No. We do not take a deposit for any car." },
+    { q: "Can I rent a car in Baku with a foreign driving licence?", a: "Yes. We accept a driving licence from any country — all you need is a valid licence." },
+    { q: "What is the minimum driving experience?", a: "At least 6 months of driving experience." },
+    { q: "Which documents do I need?", a: "Your driving licence and your passport or ID card. Send photos of them on WhatsApp and they are approved within minutes." },
+    { q: "Can you deliver the car to Baku airport?", a: "Yes. We deliver to Heydar Aliyev International Airport (GYD) and to any address in Baku; delivery costs 20 ₼." },
+    { q: "What is included in the price?", a: "Full insurance and 250 km per day. There are no hidden fees." },
+    { q: "Where is your office?", a: "In Baku, inside the LUKOIL petrol station in Ahmadli, near Sarayevo Street." },
+  ],
+  ru: [
+    { q: "Нужен ли залог?", a: "Нет. Мы не берём залог ни за один автомобиль." },
+    { q: "Можно ли арендовать авто в Баку с иностранными правами?", a: "Да. Принимаем водительское удостоверение любой страны — главное, чтобы оно было действительным." },
+    { q: "Какой минимальный водительский стаж?", a: "Не менее 6 месяцев." },
+    { q: "Какие документы нужны?", a: "Водительское удостоверение и паспорт или удостоверение личности. Отправьте фото в WhatsApp — подтверждение за несколько минут." },
+    { q: "Доставляете ли автомобиль в аэропорт Баку?", a: "Да. Доставляем в международный аэропорт Гейдар Алиев (GYD) и по любому адресу в Баку; доставка — 20 ₼." },
+    { q: "Что входит в стоимость?", a: "Полная страховка и 250 км в день. Скрытых платежей нет." },
+    { q: "Где находится ваш офис?", a: "В Баку, на территории АЗС LUKOIL в Ахмедлы, возле улицы Сараево." },
+  ],
+  ur: [
+    { q: "کیا ڈپازٹ درکار ہے؟", a: "نہیں۔ ہم کسی بھی گاڑی کے لیے ڈپازٹ نہیں لیتے۔" },
+    { q: "کیا غیر ملکی ڈرائیونگ لائسنس کے ساتھ باکو میں گاڑی کرایہ پر لی جا سکتی ہے؟", a: "جی ہاں۔ ہم کسی بھی ملک کا ڈرائیونگ لائسنس قبول کرتے ہیں — بس لائسنس درست ہونا چاہیے۔" },
+    { q: "کم از کم ڈرائیونگ تجربہ کتنا ہونا چاہیے؟", a: "کم از کم 6 ماہ۔" },
+    { q: "کون سے دستاویزات درکار ہیں؟", a: "ڈرائیونگ لائسنس اور پاسپورٹ یا شناختی کارڈ۔ ان کی تصاویر واٹس ایپ پر بھیجیں، چند منٹ میں منظوری مل جاتی ہے۔" },
+    { q: "کیا آپ گاڑی باکو ایئرپورٹ پر پہنچاتے ہیں؟", a: "جی ہاں۔ ہم حیدر علیوف بین الاقوامی ایئرپورٹ (GYD) اور باکو میں کسی بھی پتے پر پہنچاتے ہیں؛ ڈیلیوری 20 ₼ ہے۔" },
+    { q: "قیمت میں کیا شامل ہے؟", a: "مکمل انشورنس اور روزانہ 250 کلومیٹر۔ کوئی پوشیدہ فیس نہیں۔" },
+    { q: "آپ کا دفتر کہاں ہے؟", a: "باکو میں، احمدلی کے علاقے میں سرائیوو اسٹریٹ کے قریب LUKOIL پیٹرول اسٹیشن کے اندر۔" },
+  ],
+  ar: [
+    { q: "هل تطلبون عربوناً (تأميناً نقدياً)؟", a: "لا. لا نأخذ أي عربون مقابل أي سيارة." },
+    { q: "هل يمكنني استئجار سيارة في باكو برخصة قيادة أجنبية؟", a: "نعم. نقبل رخصة القيادة من أي دولة — المهم أن تكون رخصتك سارية." },
+    { q: "ما هي الحد الأدنى لخبرة القيادة؟", a: "6 أشهر على الأقل." },
+    { q: "ما المستندات المطلوبة؟", a: "رخصة القيادة وجواز السفر أو بطاقة الهوية. أرسل صورها عبر واتساب وتتم الموافقة خلال دقائق." },
+    { q: "هل توصلون السيارة إلى مطار باكو؟", a: "نعم. نوصل السيارة إلى مطار حيدر علييف الدولي (GYD) وإلى أي عنوان في باكو؛ رسوم التوصيل 20 مانات." },
+    { q: "ماذا يشمل السعر؟", a: "تأمين شامل و250 كم يومياً. لا توجد رسوم مخفية." },
+    { q: "أين يقع مكتبكم؟", a: "في باكو، داخل محطة وقود LUKOIL في منطقة أحمدلي بالقرب من شارع سراييفو." },
+  ],
+  tr: [
+    { q: "Depozito gerekiyor mu?", a: "Hayır. Hiçbir araç için depozito almıyoruz." },
+    { q: "Yabancı ehliyetle Bakü'de araç kiralayabilir miyim?", a: "Evet. Her ülkenin sürücü belgesini kabul ediyoruz — önemli olan geçerli bir ehliyetinizin olması." },
+    { q: "Minimum sürücülük deneyimi ne kadar?", a: "En az 6 ay." },
+    { q: "Hangi belgeler gerekiyor?", a: "Sürücü belgeniz ve pasaportunuz veya kimlik kartınız. Fotoğraflarını WhatsApp'tan gönderin, dakikalar içinde onaylanır." },
+    { q: "Aracı Bakü havalimanına teslim ediyor musunuz?", a: "Evet. Haydar Aliyev Uluslararası Havalimanı'na (GYD) ve Bakü'deki her adrese teslim ediyoruz; teslimat ücreti 20 ₼." },
+    { q: "Fiyata neler dahil?", a: "Tam sigorta ve günde 250 km. Gizli ücret yok." },
+    { q: "Ofisiniz nerede?", a: "Bakü'de, Ehmedli'de Sarayevo Caddesi yakınındaki LUKOIL akaryakıt istasyonunun içinde." },
+  ],
+};

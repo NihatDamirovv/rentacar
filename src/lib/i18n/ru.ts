@@ -228,7 +228,7 @@ export const ru: Dict = {
     fleetLinks: ["SUV", "СЕДАНЫ", "ЛЮКС", "ВСЕ АВТОМОБИЛИ"],
     companyTitle: "КОМПАНИЯ",
     contactTitle: "КОНТАКТЫ",
-    address: "Проспект Нефтчилер\nБаку, Азербайджан",
+    address: "АЗС LUKOIL, Ахмедлы (возле ул. Сараево)\nБаку, Азербайджан",
     operationsTitle: "РАБОТА",
     ops: [
       { k: "ВЫДАЧА / ВОЗВРАТ", v: "24 / 7" },

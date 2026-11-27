@@ -224,7 +224,7 @@ export const ar: Dict = {
     fleetLinks: ["SUV", "سيدان", "فاخرة", "كل السيارات"],
     companyTitle: "الشركة",
     contactTitle: "اتصل بنا",
-    address: "شارع نفتشيلر\nباكو، أذربيجان",
+    address: "محطة وقود LUKOIL، أحمدلي (بالقرب من شارع سراييفو)\nباكو، أذربيجان",
     operationsTitle: "ساعات العمل",
     ops: [
       { k: "الاستلام / الإرجاع", v: "24 / 7" },

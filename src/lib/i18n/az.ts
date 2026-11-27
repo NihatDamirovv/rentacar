@@ -228,7 +228,7 @@ export const az: Dict = {
     fleetLinks: ["SUV", "SEDAN", "LÜKS", "BÜTÜN AVTOMOBİLLƏR"],
     companyTitle: "ŞİRKƏT",
     contactTitle: "ƏLAQƏ",
-    address: "Neftçilər Prospekti\nBakı, Azərbaycan",
+    address: "LUKOIL YDM, Əhmədli (Sarayevo küç. yaxınlığı)\nBakı, Azərbaycan",
     operationsTitle: "ƏMƏLİYYAT",
     ops: [
       { k: "QƏBUL / QAYTARMA", v: "24 / 7" },

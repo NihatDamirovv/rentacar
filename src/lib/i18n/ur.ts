@@ -228,7 +228,7 @@ export const ur: Dict = {
     fleetLinks: ["SUV", "سیڈان", "لگژری", "تمام گاڑیاں"],
     companyTitle: "کمپنی",
     contactTitle: "رابطہ",
-    address: "نفتچیلر ایوینیو\nباکو، آذربائیجان",
+    address: "LUKOIL پیٹرول اسٹیشن، احمدلی (سرائیوو اسٹریٹ کے قریب)\nباکو، آذربائیجان",
     operationsTitle: "آپریشنز",
     ops: [
       { k: "رسم / واپسی", v: "24 / 7" },
