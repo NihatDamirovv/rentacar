@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+const base=process.env.TEST_URL;
+if(!base||!['127.0.0.1','localhost'].includes(new URL(base).hostname))throw Error('Local staging only');
+const get=async p=>{const r=await fetch(base+p);return {status:r.status,body:await r.json()}};
+const all=await get('/api/cars');assert.equal(all.status,200);assert.ok(all.body.cars.length>1);
+const one=await get('/api/cars?limit=1&page=1&sort=priceAsc');
+const two=await get('/api/cars?limit=1&page=2&sort=priceAsc');
+assert.equal(one.body.cars.length,1);assert.notEqual(one.body.cars[0].id,two.body.cars[0].id);assert.ok(one.body.cars[0].daily<=two.body.cars[0].daily);
+assert.equal(one.body.pagination.total,all.body.cars.length);
+for(const query of ['limit=0','page=-1','category=invalid','sort=oops','page=1&page=2','minPrice=100&maxPrice=1'])assert.equal((await get('/api/cars?'+query)).status,400,query);
+const filtered=await get('/api/cars?category=SUV');assert.ok(filtered.body.cars.every(c=>c.category==='SUV'||c.tags.includes('SUV')));
+const slug=one.body.cars[0].id;assert.equal((await get('/api/cars/'+slug)).body.car.id,slug);
+assert.equal((await get('/api/cars/no-such-car')).status,404);
+for(const path of ['/cars','/cars/'+slug,'/en/cars/'+slug,'/how-it-works','/quality','/contact','/rentplatform'])assert.equal((await fetch(base+path)).status,200,path);
+for(const path of ['/admin','/api/admin/cars','/cars/no-such-car'])assert.equal((await fetch(base+path)).status,404,path);
+for(const path of ['/api/rentplatform/cars','/api/rentplatform/users','/api/rentplatform/reservations','/api/rentplatform/seo','/api/rentplatform/wheel','/api/rentplatform/audit'])assert.equal((await fetch(base+path)).status,403,path);
+const manifest=await get('/rentplatform-manifest.webmanifest');assert.equal(manifest.body.start_url,'/rentplatform');
+console.log('PASS: catalogue validation, sorting, filtering, pagination, detail API, page routes, removed admin URLs, protected panel APIs and manifest');

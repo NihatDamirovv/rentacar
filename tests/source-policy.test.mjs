@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {stripTypeScriptTypes} from 'node:module';
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const read=p=>fs.readFileSync(p,'utf8');
+test('Source policy: reservation handlers cannot mutate vehicle records',()=>{for(const p of ['src/server/controllers/reservations/controller.ts','src/server/controllers/rentplatform/reservations/controller.ts'])assert.doesNotMatch(read(p),/\b(?:tx|db)\.car\.(?:update|updateMany|upsert|delete)/)});
+test('Source policy: public API status is fixed and not filtered by internal status',()=>{const s=read('src/lib/public-car.ts');assert.match(s,/status:\s*['"]available['"]/);assert.doesNotMatch(s,/status:\s*c\.status|busyUntilByCar|db\.reservation/);assert.doesNotMatch(read('src/components/rentacardost/fleet.tsx'),/statusRented|car\.status/)});
+test('Source policy: all API mutations have central security wrapper',()=>{for(const p of walk('src/app/api').filter(p=>p.endsWith('route.ts'))){const s=read(p);assert.doesNotMatch(s,/export (?:async function|\{[^}]*\b)(POST|PUT|PATCH|DELETE)/);for(const method of [...s.matchAll(/export const (POST|PUT|PATCH|DELETE)\s*=/g)].map(m=>m[1]))assert.ok(s.includes(`export const ${method}=withSecurity(handle${method})`),p)}});
+test('Source policy: no former brand or removed provider remains in application',()=>{const legacy=String.fromCharCode(104,111,108,108,121,119,111,111,100),provider=String.fromCharCode(122,46,97,105);for(const p of [...walk('src'),...walk('public'),'package.json']){const s=read(p).toLowerCase();assert.ok(!s.includes(legacy),p);assert.ok(!s.includes(provider),p)}});
+test('TypeScript syntax parses (not a typecheck or TSX build)',()=>{for(const p of walk('src').filter(p=>p.endsWith('.ts')))assert.doesNotThrow(()=>stripTypeScriptTypes(read(p),{mode:'transform'}),p)});
+test('Source policy: service worker excludes API and HTML caching',()=>{const s=read('public/sw.js');assert.doesNotMatch(s,/cache\.addAll\(SHELL\)|caches\.match\("\/"\)/);assert.match(s,/\.webp/);assert.doesNotMatch(s,/"\/rentplatform"|"\/api/)});

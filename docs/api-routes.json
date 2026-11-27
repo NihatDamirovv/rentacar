@@ -1,0 +1,225 @@
+[
+  {
+    "path": "/api/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/auth/login/controller.ts"
+  },
+  {
+    "path": "/api/auth/logout",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/auth/logout/controller.ts"
+  },
+  {
+    "path": "/api/auth/me",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/auth/me/controller.ts"
+  },
+  {
+    "path": "/api/auth/register",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/auth/register/controller.ts"
+  },
+  {
+    "path": "/api/cars/[slug]",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/cars/[slug]/controller.ts"
+  },
+  {
+    "path": "/api/cars",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/cars/controller.ts"
+  },
+  {
+    "path": "/api/market/redeem",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/market/redeem/controller.ts"
+  },
+  {
+    "path": "/api/market",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/market/controller.ts"
+  },
+  {
+    "path": "/api/me/codes",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/me/codes/controller.ts"
+  },
+  {
+    "path": "/api/me/notifications",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "controller": "src/server/controllers/me/notifications/controller.ts"
+  },
+  {
+    "path": "/api/media/[id]",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/media/[id]/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/activity",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/rentplatform/activity/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/audit",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/rentplatform/audit/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/cars",
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "controller": "src/server/controllers/rentplatform/cars/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/codes",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/rentplatform/codes/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/login",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/rentplatform/login/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/logout",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/rentplatform/logout/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/market",
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "controller": "src/server/controllers/rentplatform/market/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/reservations",
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "controller": "src/server/controllers/rentplatform/reservations/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/seo",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "controller": "src/server/controllers/rentplatform/seo/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/stats",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/rentplatform/stats/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/upload",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/rentplatform/upload/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/users",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/rentplatform/users/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/wheel",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "controller": "src/server/controllers/rentplatform/wheel/controller.ts"
+  },
+  {
+    "path": "/api/rentplatform/wheel/rules",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "controller": "src/server/controllers/rentplatform/wheel/rules/controller.ts"
+  },
+  {
+    "path": "/api/reservations",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "controller": "src/server/controllers/reservations/controller.ts"
+  },
+  {
+    "path": "/api",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/index/controller.ts"
+  },
+  {
+    "path": "/api/wheel/history",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/wheel/history/controller.ts"
+  },
+  {
+    "path": "/api/wheel",
+    "methods": [
+      "GET"
+    ],
+    "controller": "src/server/controllers/wheel/controller.ts"
+  },
+  {
+    "path": "/api/wheel/spin",
+    "methods": [
+      "POST"
+    ],
+    "controller": "src/server/controllers/wheel/spin/controller.ts"
+  }
+]

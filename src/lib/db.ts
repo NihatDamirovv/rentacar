@@ -1,0 +1,13 @@
+import { PrismaClient } from "@prisma/client";
+import { isAbsolute,resolve,dirname } from "node:path";
+import { mkdirSync } from "node:fs";
+const raw=process.env.DATABASE_URL;
+if(process.env.NODE_ENV==='production'&&(!raw?.startsWith('file:')||!isAbsolute(raw.slice(5))))throw Error('Production DATABASE_URL must be an absolute file: path outside public');
+const dbPath=raw?.startsWith('file:')?resolve(raw.slice(5)):resolve('private/data/rentacardost.db');
+const publicPath=resolve('public');
+if(dbPath===publicPath||dbPath.startsWith(publicPath+'/')||dbPath.startsWith(publicPath+'\\'))throw Error('Database must not be under public');
+mkdirSync(dirname(dbPath),{recursive:true,mode:0o700});
+process.env.DATABASE_URL=`file:${dbPath.replaceAll('\\','/')}`;
+const globalForPrisma=globalThis as unknown as {prisma:PrismaClient|undefined};
+export const db=globalForPrisma.prisma??new PrismaClient();
+if(process.env.NODE_ENV!=='production')globalForPrisma.prisma=db;

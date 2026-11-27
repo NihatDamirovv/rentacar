@@ -1,0 +1,267 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/* ---------- customers ---------- */
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  surname      String
+  phone        String    @unique
+  passwordHash String
+  promoCode    String    @unique
+  points       Int       @default(0)
+  lastSpinAt   DateTime?
+  /* notification bell — last time the user saw their reservation
+     status events (cancelled / confirmed notifications)
+     null → everything is “new” on first visit */
+  notificationsSeenAt DateTime?
+  createdAt    DateTime  @default(now())
+  spins        Spin[]
+  codes        Code[]
+  wheelRule    WheelUserRule?
+}
+
+/* httpOnly cookie sessions — userId is the User id, or "ADMIN" for
+   the admin session (no FK on purpose: one table, two roles) */
+model Session {
+  token     String   @id
+  userId    String
+  isAdmin   Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+/* ---------- fleet (seeded 1:1 from fleet-data, then admin-managed) ---------- */
+model Car {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  make         String
+  model        String
+  category     String
+  tags         String // JSON array ["SUV","LUX"]
+  daily        Int
+  weekly       Int?
+  monthly      Int?
+  status       String   @default("available") // available | rented
+  seats        Int
+  doors        Int
+  transmission String
+  ac           Boolean  @default(true)
+  images       String // JSON array of paths ("/cars/x.webp" or "/api/media/ID")
+  sortOrder    Int      @default(0)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  reservations Reservation[]
+}
+
+/* uploaded images (base64) served through /api/media/[id] —
+   keeps runtime uploads working in dev AND standalone */
+model Media {
+  id        String   @id @default(cuid())
+  mime      String
+  data      String
+  createdAt DateTime @default(now())
+}
+
+/* ---------- reservations ---------- */
+model Reservation {
+  id                 String    @id @default(cuid())
+  code               String    @unique
+  userId             String?
+  carId              String
+  name               String
+  surname            String
+  phone              String
+  pickupAt           DateTime
+  returnAt           DateTime
+  days               Int
+  delivery           Boolean   @default(false)
+  totalPrice         Int?
+  promoCodeUsed      String?
+  promoPointsAwarded Boolean   @default(false)
+  discountCode       String?
+  status             String    @default("PENDING") // PENDING | ACTIVE | COMPLETED | CANCELLED
+  source             String    @default("SITE") // SITE | WHATSAPP | MANUAL
+  notes              String?
+  /* why an admin cancelled this reservation — preset or custom
+     text, shown to the customer in their cabinet */
+  cancelReason       String?
+  createdAt          DateTime  @default(now())
+  confirmedAt        DateTime?
+  completedAt        DateTime?
+  extensions         Extension[]
+  car                Car       @relation(fields: [carId], references: [id])
+}
+
+model Extension {
+  id            String   @id @default(cuid())
+  reservationId String
+  oldReturnAt   DateTime
+  newReturnAt   DateTime
+  days          Int
+  priceAdded    Int      @default(0)
+  byAdmin       Boolean  @default(false)
+  byUserId      String? // null → admin did it
+  createdAt     DateTime @default(now())
+  reservation   Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+}
+
+/* ---------- spin-the-wheel ---------- */
+model WheelConfig {
+  id             String   @id @default("main")
+  enabled        Boolean  @default(true)
+  periodHours    Int      @default(168)
+  codeValidHours Int      @default(24)
+  updatedAt      DateTime @updatedAt
+  prizes         WheelPrize[]
+}
+
+model WheelPrize {
+  id              String  @id @default(cuid())
+  label           String
+  isEmpty         Boolean @default(false)
+  discountPercent Int?
+  freeCarSlug     String?
+  freeDays        Int?
+  weight          Int     @default(10) // retained for migration of legacy relative weights
+  probabilityBps  Int? // 0..10000, 100 basis points = 1%
+  archived        Boolean @default(false)
+  image           String?
+  color           String  @default("#141414")
+  active          Boolean @default(true)
+  sortOrder       Int     @default(0)
+  configId        String  @default("main")
+  config          WheelConfig @relation(fields: [configId], references: [id])
+  userRules       WheelUserRule[]
+}
+
+model Spin {
+  id         String   @id @default(cuid())
+  userId     String
+  prizeId    String?
+  prizeLabel String
+  decisionSource String @default("RANDOM")
+  ruleInterval Int?
+  won        Boolean
+  codeId     String?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+/* ---------- reward codes (wheel wins + market redemptions) ---------- */
+model Code {
+  id                  String    @id @default(cuid())
+  code                String    @unique
+  userId              String
+  source              String // WHEEL | MARKET
+  prizeId             String?
+  marketItemId        String?
+  rewardType          String // DISCOUNT | FREE_CAR
+  rewardLabel         String
+  discountPercent     Int?
+  freeCarSlug         String?
+  freeDays            Int?
+  status              String    @default("ACTIVE") // ACTIVE | USED | EXPIRED
+  expiresAt           DateTime
+  usedAt              DateTime?
+  usedByReservationId String?
+  createdAt           DateTime  @default(now())
+  user                User      @relation(fields: [userId], references: [id])
+}
+
+/* ---------- points market ---------- */
+model MarketItem {
+  id              String  @id @default(cuid())
+  title           String
+  description     String?
+  pointsCost      Int
+  rewardType      String // DISCOUNT | FREE_CAR
+  discountPercent Int?
+  freeCarSlug     String?
+  freeDays        Int?
+  image           String?
+  active          Boolean @default(true)
+  sortOrder       Int     @default(0)
+}
+
+/* ---------- key/value (seed flag, admin credentials) ---------- */
+model Setting {
+  key   String @id
+  value String
+}
+
+model AuditLog {
+ id String @id @default(cuid())
+ actor String
+ action String
+ entityId String
+ before String?
+ after String?
+ createdAt DateTime @default(now())
+ @@index([createdAt])
+}
+
+model SeoPage {
+ id String @id @default(cuid())
+ path String
+ locale String @default("az")
+ title String?
+ description String?
+ ogImage String?
+ canonical String?
+ noindex Boolean @default(false)
+ updatedAt DateTime @updatedAt
+ @@unique([path, locale])
+}
+model Redirect {
+ id String @id @default(cuid())
+ source String @unique
+ destination String
+ createdAt DateTime @default(now())
+}
+
+model RateLimit {
+ key String @id
+ count Int
+ resetAt DateTime
+ @@index([resetAt])
+}
+
+model WheelUserRule {
+ userId String @id
+ prizeId String
+ everyN Int
+ otherSpins String @default("OTHER_PRIZES")
+ enabled Boolean @default(true)
+ progress Int @default(0)
+ awards Int @default(0)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+ prize WheelPrize @relation(fields:[prizeId],references:[id],onDelete:Restrict)
+ @@index([prizeId,enabled])
+}
+
+// Site analytics — page views (no raw IP; visitor = daily-rotating hash)
+model PageView {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  day       String
+  path      String
+  visitor   String
+  referrer  String?
+  device    String
+  lang      String   @default("az")
+
+  @@index([day])
+  @@index([createdAt])
+  @@index([day, path])
+}

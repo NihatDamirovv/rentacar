@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+build/
+.env*
+!.env.example
+*.db
+*.db-journal
+*.sqlite
+*.pem
+*.log
+.DS_Store
+*.tsbuildinfo

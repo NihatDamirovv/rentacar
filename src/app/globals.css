@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   RentacarDost DRIVE — INSTITUTIONAL DESIGN SYSTEM
+   Obsidian black / charcoal / gunmetal. Zero radius. Zero
+   gradients. 1px hard borders. Terminal-grade typography.
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand palette */
+  --color-obsidian: #0a0a0a;
+  --color-charcoal: #141414;
+  --color-gunmetal: #232323;
+  --color-steel: #3a3a3a;
+  --color-iron: #5a5a5a;
+  --color-fog: #8a8a8a;
+  --color-ash: #a8a8a8;
+  --color-paper: #f2f2f2;
+  --color-tickup: #57c785;
+  --color-tickdown: #c75757;
+
+  /* WhatsApp action color — the only functional accent, flat, no gradient */
+  --color-wa: #25d366;
+  --color-wa-deep: #1fae56;
+
+  /* Typography
+     - Anton/Archivo carry latin-ext (ə, Ə, ğ, İ, ş for AZ).
+     - Noto Sans Mono is the ONLY Google mono with the full AZ alphabet
+       (incl. capital Ə), Cyrillic AND the ₼ (AZN sign, U+20BC) — so mono
+       labels and prices never fall back to another family mid-word.
+     - Oswald is declared for the Russian locale (Cyrillic). */
+  --font-display: var(--font-anton), var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-head: var(--font-archivo), var(--font-oswald), "Liberation Sans", sans-serif;
+  --font-sans: var(--font-inter), "Liberation Sans", sans-serif;
+  --font-mono: var(--font-noto-mono), var(--font-inter), "Liberation Mono", monospace;
+
+  /* Radius — annihilated globally */
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+  --radius-full: 0rem;
+}
+
+:root {
+  --radius: 0rem;
+  --background: #0a0a0a;
+  --foreground: #f2f2f2;
+  --card: #141414;
+  --card-foreground: #f2f2f2;
+  --popover: #101010;
+  --popover-foreground: #f2f2f2;
+  --primary: #f2f2f2;
+  --primary-foreground: #0a0a0a;
+  --secondary: #232323;
+  --secondary-foreground: #f2f2f2;
+  --muted: #1a1a1a;
+  --muted-foreground: #8a8a8a;
+  --accent: #232323;
+  --accent-foreground: #f2f2f2;
+  --destructive: #c75757;
+  --border: #3a3a3a;
+  --input: #3a3a3a;
+  --ring: #f2f2f2;
+}
+
+@layer base {
+  /* ABSOLUTE RULE — zero rounded corners anywhere */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian text-paper font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #f2f2f2;
+    color: #0a0a0a;
+  }
+
+  /* Focus — hard 1px outline, no glow */
+  :focus-visible {
+    outline: 1px solid #f2f2f2;
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar — sharp rails */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    border-left: 1px solid #1e1e1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border: 1px solid #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+  }
+
+  /* Native datetime picker — dark terminal scheme */
+  input[type="datetime-local"],
+  input[type="date"] {
+    color-scheme: dark;
+  }
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.75);
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+/* ============================================================
+   UTILITIES — institutional primitives
+   ============================================================ */
+
+/* Data label: tiny uppercase mono with wide tracking */
+.label-mono {
+  @apply font-mono text-[10px] uppercase tracking-[0.28em] text-fog;
+}
+
+/* Section label with hard left rule */
+.section-tag {
+  @apply font-mono text-[11px] uppercase tracking-[0.3em] text-fog;
+}
+
+/* 12-column blueprint guides — 1px hairlines, hard stops only */
+.grid-guides {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.035) 0,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent calc(100% / 12)
+  );
+}
+
+/* Diagonal hazard texture for the CTA band — 45deg 1px lines */
+.diag-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(10, 10, 10, 0.16) 0,
+    rgba(10, 10, 10, 0.16) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Hard edge card lift — no spring, hard stop */
+.lift-hard {
+  transition:
+    transform 0.32s cubic-bezier(0.04, 0.62, 0.23, 0.98),
+    background-color 0.32s cubic-bezier(0.04, 0.62, 0.23, 0.98),
+    border-color 0.32s cubic-bezier(0.04, 0.62, 0.23, 0.98);
+}
+.lift-hard:hover {
+  transform: translateY(-8px);
+}
+
+/* Marquee track pause on hover */
+.marquee-track:hover .marquee-inner {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   RUSSIAN (RU) — display typography
+   Anton and Archivo ship no Cyrillic glyphs; every heading would
+   fall back to a system font and break the visual system. Oswald
+   is a condensed uppercase face with full Cyrillic coverage —
+   it takes over display/head duties for the Russian locale.
+   ============================================================ */
+html[lang="ru"] .font-display,
+html[lang="ru"] .font-head {
+  font-family: var(--font-oswald), "Liberation Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   URDU (UR) — right-to-left typography
+   Nastaliq script: joined letterforms cannot take letter-spacing,
+   and needs taller line-height than Latin display faces.
+   ============================================================ */
+html[lang="ur"] body {
+  font-family: var(--font-urdu), var(--font-inter), "Liberation Sans", sans-serif;
+  line-height: 1.9;
+}
+html[lang="ur"] .font-sans {
+  font-family: var(--font-urdu), var(--font-inter), "Liberation Sans", sans-serif;
+}
+html[lang="ur"] .font-head,
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu), var(--font-inter), "Liberation Sans", sans-serif;
+  line-height: 1.45 !important;
+}
+html[lang="ur"] * {
+  letter-spacing: 0 !important;
+}
+/* Latin-only wordmarks (RentacarDost marquee, HUD counters) keep
+   the display face and its tracking even under the Urdu locale */
+html[lang="ur"] .latin-brand {
+  font-family: var(--font-anton), "Arial Narrow", sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+html[lang="ur"] .latin-brand.font-mono {
+  font-family: var(--font-noto-mono), "Liberation Mono", monospace !important;
+  letter-spacing: 0.3em !important;
+}
+
+/* Scroll cue — a single hairline sweeping down, linear loop */
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue-line {
+  animation: scroll-cue 2.4s linear infinite;
+}
+
+/* Phase overlays — soft drop behind typographic phases so the
+   copy stays legible over the photoreal paint and highlights */
+.phase-scrim {
+  text-shadow:
+    0 2px 26px rgba(0, 0, 0, 0.85),
+    0 0 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Reduced motion — strip everything */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile anti-zoom — iOS Safari auto-zooms the viewport when a form
+   control smaller than 16px gains focus, which leaves the page
+   slightly zoomed after navigating (the "not full screen" effect).
+   16px floor on touch-sized screens kills the trigger; desktop (lg+)
+   keeps the designed compact sizing. */
+@media (max-width: 1023.5px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* rebuild trigger */
+
+.seo-content{max-width:1200px;margin:auto;padding:32px 20px;color:#f5f5ef;background:#0a0a0a;line-height:1.7}.seo-content nav{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0}.seo-content a{text-decoration:underline;text-underline-offset:4px}.seo-content h1{font-size:clamp(28px,5vw,52px);line-height:1.15;margin:28px 0}.seo-content h2{font-size:24px;margin:24px 0 12px}.seo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:30px 0}.seo-grid img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}.seo-button{display:inline-block;padding:12px 22px;border:1px solid currentColor;margin:16px 0}
+
+/* Self-hosted font families; unicode subsets load only when needed. */
+:root {
+ --font-anton: "Anton";
+ --font-oswald: "Oswald Variable";
+ --font-archivo: "Archivo Variable";
+ --font-inter: "Inter Variable";
+ --font-noto-mono: "Noto Sans Mono Variable";
+ --font-urdu: "Noto Nastaliq Urdu";
+}
